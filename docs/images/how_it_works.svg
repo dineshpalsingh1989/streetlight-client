@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" font-family="'Comic Sans MS','Comic Neue','Chalkboard SE',cursive">
+<defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+<rect width="1100" height="430" rx="24" fill="#EAF6FF"/>
+<g filter="url(#rough)"><rect x="72" y="120" width="14" height="282" fill="#8395A7" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><rect x="86" y="150" width="60" height="9" fill="#8395A7" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="130" y="145" width="110" height="28" rx="12" fill="#DCDDE1" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><rect x="165" y="126" width="40" height="20" rx="8" fill="#FF9F43" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="135,173 235,173 255,400 115,400" fill="#FFE98A" opacity="0.45"/>
+<path d="M225,118 Q238,136 225,154 M243,108 Q262,136 243,164" fill="none" stroke="#8E44AD" stroke-width="4" stroke-linecap="round"/>
+<line x1="395" y1="175" x2="395" y2="135" stroke="#2C3E50" stroke-width="5"/><circle cx="395" cy="128" r="8" fill="#EC7063" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="300" y="175" width="115" height="130" rx="18" fill="#FFFFFF" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="346.2" cy="222" r="4.2" fill="#2C3E50"/><circle cx="367.8" cy="222" r="4.2" fill="#2C3E50"/><path d="M346.2 232.8 Q357 242.4 367.8 232.8" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="327" cy="282" r="6" fill="#58D68D" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><circle cx="347" cy="282" r="6" fill="#58D68D" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<path d="M262 160 Q285 175 296 200" fill="none" stroke="#8E44AD" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+<rect x="545" y="185" width="150" height="110" rx="14" fill="#5DADE2" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="610.1" cy="222" r="3.8500000000000005" fill="#2C3E50"/><circle cx="629.9" cy="222" r="3.8500000000000005" fill="#2C3E50"/><path d="M610.1 231.9 Q620 240.7 629.9 231.9" fill="none" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="565" y="262" width="110" height="14" rx="5" fill="#2E86C1"/>
+<rect x="593" y="140" width="54" height="40" rx="8" fill="#F5B041" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><path d="M603 140 V128 Q620 108 637 128 V140" fill="none" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<path d="M425 240 L532 240" stroke="#16A085" stroke-width="6" stroke-linecap="round"/><polygon points="540,240 526,231 526,249" fill="#16A085"/>
+<polygon points="417,240 431,231 431,249" fill="#16A085"/>
+<rect x="860" y="135" width="130" height="225" rx="22" fill="#2C3E50" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><rect x="872" y="155" width="106" height="185" rx="8" fill="#FDFEFE"/>
+<circle cx="925" cy="210" r="28" fill="#F5B041" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<rect x="880" y="270" width="42" height="34" rx="8" fill="#F5B041" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/><rect x="928" y="270" width="42" height="34" rx="8" fill="#2C3E50" stroke="#2C3E50" stroke-width="3" stroke-linejoin="round"/>
+<path d="M705 240 L842 240" stroke="#2E86C1" stroke-width="6" stroke-linecap="round"/><polygon points="850,240 836,231 836,249" fill="#2E86C1"/>
+<polygon points="697,240 711,231 711,249" fill="#2E86C1"/></g>
+<text x="30" y="45" font-size="27" text-anchor="start" font-weight="bold" fill="#2C3E50">How the ON/OFF street light works</text>
+<text x="185" y="103" font-size="17" text-anchor="middle" font-weight="bold" fill="#2C3E50">street light</text>
+<text x="357" y="335" font-size="18" text-anchor="middle" font-weight="bold" fill="#2C3E50">Milesight gateway</text>
+<text x="357" y="356" font-size="14" text-anchor="middle" fill="#2C3E50">ON/OFF codec</text>
+<text x="478" y="225" font-size="16" text-anchor="middle" font-weight="bold" fill="#117A65">MQTT</text>
+<text x="478" y="268" font-size="13" text-anchor="middle" fill="#117A65">password</text>
+<text x="620" y="325" font-size="18" text-anchor="middle" font-weight="bold" fill="#2C3E50">Street light server</text>
+<text x="620" y="346" font-size="14" text-anchor="middle" fill="#2C3E50">(a PC you look after)</text>
+<text x="775" y="225" font-size="16" text-anchor="middle" font-weight="bold" fill="#1F618D">login</text>
+<text x="775" y="268" font-size="13" text-anchor="middle" fill="#1F618D">web page</text>
+<text x="901" y="292" font-size="13" text-anchor="middle" font-weight="bold" fill="#2C3E50">ON</text>
+<text x="949" y="292" font-size="13" text-anchor="middle" font-weight="bold" fill="#FFFFFF">OFF</text>
+<text x="925" y="385" font-size="17" text-anchor="middle" font-weight="bold" fill="#2C3E50">Customer's phone or PC</text>
+<text x="550" y="418" font-size="16" text-anchor="middle" fill="#2C3E50">The gateway and the server stay with you. The customer only gets the web page and a login.</text>
+</svg>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Street light</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#12161c);--card:light-dark(#fff,#1c222b);--ink:light-dark(#1d2733,#e8edf2);--mute:light-dark(#66717d,#9aa6b2);--on:#f2b705;--ok:#1e8449;--bad:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:16px}
+main{width:min(420px,100%);background:var(--card);border-radius:20px;padding:28px;box-shadow:0 4px 24px #0002;text-align:center}
+h1{margin:0 0 4px;font-size:28px}
+p{margin:6px 0;color:var(--mute)}
+input{width:100%;font:inherit;padding:12px;margin:6px 0;border:1px solid var(--mute);border-radius:10px;background:transparent;color:inherit}
+button{font:inherit;font-weight:600;min-height:56px;border:0;border-radius:14px;cursor:pointer;padding:0 20px}
+button:focus-visible,input:focus-visible{outline:3px solid #2e86c1;outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.onb{background:var(--on);color:#1d2733}.offb{background:#2c3e50;color:#fff}.wide{width:100%;margin-top:10px;background:#2e86c1;color:#fff}
+.bulb{width:110px;height:110px;margin:18px auto 8px;border-radius:50%;background:#9aa6b2;transition:background .3s,box-shadow .3s}
+.bulb.lit{background:var(--on);box-shadow:0 0 50px var(--on)}
+.msg{min-height:1.5em;margin-top:14px;font-size:15px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px}.dot.on{background:var(--ok)}
+.link{background:none;color:var(--mute);min-height:44px;font-weight:400;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.bulb{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="login" hidden>
+    <h1>Street light</h1>
+    <p>Log in to switch the light.</p>
+    <form id="loginForm">
+      <input id="user" autocomplete="username" placeholder="Name" aria-label="Name" required>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required>
+      <button class="wide">Log in</button>
+    </form>
+    <div class="msg bad" id="loginMsg"></div>
+  </section>
+
+  <section id="control" hidden>
+    <h1>Street light</h1>
+    <p><span class="dot" id="dot"></span><span id="online">…</span></p>
+    <div class="bulb" id="bulb" aria-hidden="true"></div>
+    <p id="lampText">Lamp: unknown</p>
+    <div class="row">
+      <button class="onb" id="btnOn">ON</button>
+      <button class="offb" id="btnOff">OFF</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <button class="link" id="logout">Log out</button>
+  </section>
+</main>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const post = (url, obj) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj || {}) });
+  let timer = null;
+
+  function show(view) { $("login").hidden = view !== "login"; $("control").hidden = view !== "control"; }
+
+  async function refresh() {
+    const r = await fetch("api/state").catch(() => null);
+    if (!r) { $("online").textContent = "Server not reachable"; return; }
+    if (r.status === 401) { clearInterval(timer); timer = null; show("login"); return; }
+    const s = await r.json();
+    show("control");
+    $("dot").className = "dot" + (s.online ? " on" : "");
+    $("online").textContent = s.online ? "Online · last message " + s.lastSeen : (s.lastSeen ? "No message since " + s.lastSeen : "Waiting for the light");
+    $("bulb").classList.toggle("lit", s.lamp === true);
+    $("lampText").textContent = "Lamp: " + (s.lamp === true ? "ON" : s.lamp === false ? "OFF" : "unknown");
+    const c = s.command, m = $("msg");
+    if (c) {
+      const what = (c.on ? "ON" : "OFF") + " by " + c.by + " at " + c.at;
+      m.textContent = c.result === "accepted" ? what + ": done" : c.result === "sent" ? what + ": sending…" : what + ": no reply from the light";
+      m.className = "msg " + (c.result === "accepted" ? "ok" : c.result === "sent" ? "" : "bad");
+    }
+    if (!timer) timer = setInterval(refresh, 4000);
+  }
+
+  async function lamp(on) {
+    $("btnOn").disabled = $("btnOff").disabled = true;
+    const r = await post("api/lamp", { on }).catch(() => null);
+    if (!r || !r.ok) { $("msg").className = "msg bad"; $("msg").textContent = r ? (await r.json()).error : "Server not reachable"; }
+    setTimeout(() => { $("btnOn").disabled = $("btnOff").disabled = false; }, 5000);
+    refresh();
+  }
+
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = await post("api/login", { user: $("user").value.trim(), password: $("pass").value }).catch(() => null);
+    $("pass").value = "";
+    if (r && r.ok) { $("loginMsg").textContent = ""; refresh(); }
+    else $("loginMsg").textContent = r ? (await r.json()).error : "Server not reachable";
+  });
+  $("btnOn").addEventListener("click", () => lamp(true));
+  $("btnOff").addEventListener("click", () => lamp(false));
+  $("logout").addEventListener("click", async () => { await post("api/logout"); clearInterval(timer); timer = null; show("login"); });
+  refresh();
+}
+</script>
+</body>
+</html>

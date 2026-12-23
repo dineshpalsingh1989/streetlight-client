@@ -1,0 +1,9 @@
+{
+  "name": "streetlight-client",
+  "version": "1.0.0",
+  "description": "Street light: lamp ON/OFF only, with login",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "aedes": "^2.2.0" }
+}
